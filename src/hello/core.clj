@@ -10,5 +10,5 @@
 (defn -main
   "Application entry point."
   [& args]
-  (let [target-lang (or (first args) "Closure")]
-      (println (clojure.string/join "\n" [(greet target-lang) (greet (second args))]) )))
+  (let [target-lang (or (if-let [second-lang (second args)] (clojure.string/join " and " [(first args),(second args)]) (first args)) "Closure")]
+      (println (greet target-lang))))
